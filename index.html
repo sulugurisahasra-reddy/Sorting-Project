@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bubble Sort vs Merge Sort</title>
+
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="badge">Algorithm Comparison</div>
+  <h1>Bubble Sort vs Merge Sort</h1>
+  <p class="subtitle">Enter numbers to compare sorting speed in real time</p>
+
+  <!-- ✅ FORM (instead of JS button) -->
+  <form method="POST">
+    <div class="input-row">
+      <input name="numbers" type="text" placeholder="e.g. 5 3 8 1 9" required>
+      <button type="submit">Compare</button>
+    </div>
+  </form>
+
+  {% if bubble is not none %}
+<div class="cards">
+  <div class="card bubble">
+    <div>Bubble Sort 
+      {% if bubble < merge %}
+        <span class="badge-win">faster</span>
+      {% else %}
+        <span class="badge-lose">slower</span>
+      {% endif %}
+    </div>
+    <div class="card-time">{{ bubble }} sec</div>
+    <div>O(n²)</div>
+  </div>
+
+  <div class="card merge">
+    <div>Merge Sort 
+      {% if merge < bubble %}
+        <span class="badge-win">faster</span>
+      {% else %}
+        <span class="badge-lose">slower</span>
+      {% endif %}
+    </div>
+    <div class="card-time">{{ merge }} sec</div>
+    <div>O(n log n)</div>
+  </div>
+</div>
+
+<!-- Info Section -->
+<div class="info-grid">
+  <div class="info-card">
+    <div class="info-card-title">BUBBLE SORT DETAILS</div>
+    <div class="info-row">Best: O(n)</div>
+    <div class="info-row">Worst: O(n²)</div>
+    <div class="info-row">Space: O(1)</div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-title">MERGE SORT DETAILS</div>
+    <div class="info-row">Best: O(n log n)</div>
+    <div class="info-row">Worst: O(n log n)</div>
+    <div class="info-row">Space: O(n)</div>
+  </div>
+</div>
+
+  {% endif %}
+
+</div>
+
+</body>
+</html>
